@@ -1,11 +1,12 @@
 import tkinter as tk
 from tkinter import Toplevel, scrolledtext
 from PIL import Image, ImageTk  # Import Pillow for image handling
+import os
 import openai
 import pyttsx3
 
 # Set your OpenAI API key
-openai.api_key = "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"  # Replace with your actual API key
+openai.api_key = os.environ.get("OPENAI_API_KEY", "")
 
 # Initialize TTS engine
 engine = pyttsx3.init()

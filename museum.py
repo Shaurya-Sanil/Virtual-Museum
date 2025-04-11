@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import scrolledtext
 import subprocess
+import os
 import openai
 import pyttsx3
 
@@ -52,7 +53,7 @@ def process_user_input():
 
 def generate_chat_response(prompt):
     # Replace with your OpenAI API key
-    openai.api_key = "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"
+    openai.api_key = os.environ.get("OPENAI_API_KEY", "")
 
     try:
         response = openai.ChatCompletion.create(
