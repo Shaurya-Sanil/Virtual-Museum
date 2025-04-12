@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import scrolledtext
 import subprocess
+import sys
 import os
 import openai
 import pyttsx3
@@ -20,10 +21,9 @@ def speak_text(text):
 
 def open_room(file_name):
     try:
-        subprocess.Popen(["python", file_name])
+        subprocess.Popen([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), file_name)])
     except FileNotFoundError:
-        chat_display.insert(tk.END, f"Tour Guide: Sorry, the {
-                            file_name} room is not available right now.\n")
+        chat_display.insert(tk.END, f"Tour Guide: Sorry, the {file_name} room is not available right now.\n")
         speak_text(f"Sorry, the {file_name} room is not available right now.")
 
 # Function to process user input
