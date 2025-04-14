@@ -15,38 +15,42 @@ The **Virtual Museum** is an interactive AI-powered experience where users can e
 ## 🛠️ Tech Stack
 - **Python (Tkinter)** - GUI development
 - **OpenAI API** - AI-powered chatbot
-- **gTTS** - Text-to-speech responses
+- **pyttsx3** - Offline text-to-speech responses
 - **PyQt5 & Sketchfab** - 3D model integration
 - **Pillow** - Image handling
 
 ## 📂 Project Structure
 ```
-/virtual-museum
-│── /assets             # Images & resources
-│── /rooms              # Python files for different rooms
-│   ├── lobby.py
-│   ├── library.py
-│   ├── research_room.py
-│   ├── cultural_floor.py
-│── main.py             # Entry point for the project
-│── chatbot.py          # AI Tour Guide logic
-│── requirements.txt    # Dependencies
-│── README.md           # Project Documentation
+/Virtual-Museum
+│── museum.py             # Lobby + AI tour guide (start here)
+│── library_room.py       # Library
+│── research_room.py      # Research Room
+│── cultural_floor.py     # Cultural Floor
+│── indian_history.py     # Indian history artifacts
+│── ancient-artifacts.py  # Ancient artifacts gallery
+│── mughal_empire.py      # 3D Mughal model (PyQt5 + Sketchfab)
+│── *.jpg                 # Artifact images
+│── requirements.txt
 ```
 
 ## 🎮 Getting Started
 1. **Clone the Repository**
    ```sh
-   git clone https://github.com/yourusername/virtual-museum.git
-   cd virtual-museum
+   git clone https://github.com/Shaurya-Sanil/Virtual-Museum.git
+   cd Virtual-Museum
    ```
 2. **Install Dependencies**
    ```sh
    pip install -r requirements.txt
    ```
-3. **Run the Virtual Museum**
+3. **Set your OpenAI API key**
    ```sh
-   python main.py
+   set OPENAI_API_KEY=your_key_here      # Windows
+   export OPENAI_API_KEY=your_key_here   # macOS / Linux
+   ```
+4. **Run the Virtual Museum**
+   ```sh
+   python museum.py
    ```
 
 
